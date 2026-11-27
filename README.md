@@ -1,4 +1,4 @@
-# Smart Intra Map — Accra, Ghana
+# Smart Intra Map - Accra, Ghana
 
 **Version:** `0.1.2` (Accra MVP)  
 **Stack:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, `@vis.gl/react-google-maps`, Google Maps JavaScript API, Google Routes API
