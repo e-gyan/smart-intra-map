@@ -1,6 +1,6 @@
 {
   "name": "ghana-intra-map",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Smart Intra Map for Accra, Ghana leveraging Google Maps, local street intelligence, road surfaces, and GhanaPostGPS.",
   "scripts": {

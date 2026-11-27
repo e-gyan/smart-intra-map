@@ -1,13 +1,13 @@
 # Smart Intra Map - Accra, Ghana
 
-**Version:** `0.1.2` (Accra MVP)  
+**Version:** `0.1.3` (Accra MVP)  
 **Stack:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, `@vis.gl/react-google-maps`, Google Maps JavaScript API, Google Routes API
 
 ---
 
 ## 1. Product Overview
 
-**Smart Intra Map** is an intra-city navigation application purpose-built for the Ghanaian road network, starting with Greater Accra. Standard mapping tools optimize for single-metric highway ETA. In Accra, however, multiple viable corridors — main arteries, neighborhood collector streets, inner pathways, and feeder shortcuts — serve the same destination with very different congestion, surface quality, and transport-mode tradeoffs.
+**Smart Intra Map** is an intra-city navigation application purpose-built for the Ghanaian road network, starting with Greater Accra. Standard mapping tools optimize for single-metric highway ETA. In Accra, however, multiple viable corridors - main arteries, neighborhood collector streets, inner pathways, and feeder shortcuts - serve the same destination with very different congestion, surface quality, and transport-mode tradeoffs.
 
 Smart Intra Map surfaces **all viable routes side by side** and gives users direct control over how they travel.
 
@@ -140,16 +140,19 @@ Smart Intra Map follows **Semantic Versioning (`MAJOR.MINOR.PATCH`)** tracked in
 
 ## 7. Changelog
 
-### `v0.1.2` — Brand Rename to Smart Intra Map (2026-11-27)
+### `v0.1.3` - Hyphen Formatting Standardization (2026-11-27)
+- Replaced all em-dash characters with standard hyphens (`-`) across UI labels, page metadata, and `README.md`.
+
+### `v0.1.2` - Brand Rename to Smart Intra Map (2026-11-27)
 - Renamed application identity to **Smart Intra Map** across app metadata, header UI, `package.json`, and `README.md`.
 
-### `v0.1.1` — Google Maps Platform SDK and Key Security Upgrade (2026-11-27)
+### `v0.1.1` - Google Maps Platform SDK and Key Security Upgrade (2026-11-27)
 - Migrated `MapCanvas` to `@vis.gl/react-google-maps` with `APIProvider`, `Map`, and `AdvancedMarker` (removing legacy `google.maps.Marker`).
 - Added mandatory `mapId` support (`NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID` with `DEMO_MAP_ID` fallback) and `internalUsageAttributionIds`.
 - Hardened split client and server API key configuration in `.env.example`, `src/lib/google-maps-loader.ts`, and `src/app/api/routes/route.ts` to prevent key exposure on GitHub.
 - Updated `README.md` with split-key security practices and `v0.1.1` changelog.
 
-### `v0.1.0` — Accra MVP Foundation (2026-11-27)
+### `v0.1.0` - Accra MVP Foundation (2026-11-27)
 - Initialized Next.js 15 TypeScript full-stack architecture.
 - Built Google Maps JavaScript API canvas with clickable multi-route polylines and graceful corridor preview fallback.
 - Implemented Google Routes API v2 integration with Accra road-type classification (Main Roads, Inner Streets, Pathways and Shortcuts).

@@ -3,7 +3,7 @@ import { APP_META } from "@/lib/version";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: `${APP_META.name} — ${APP_META.tagline}`,
+  title: `${APP_META.name} - ${APP_META.tagline}`,
   description:
     "Smart intra-city routing for Accra, Ghana with Google Maps, road-type intelligence, surface awareness, and GhanaPostGPS support.",
 };

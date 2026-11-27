@@ -422,7 +422,7 @@ export function RoutePanel({
         {selectedRoute && selectedRoute.steps.length > 0 && (
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2">
             <h3 className="text-xs font-semibold text-slate-800">
-              Street Breakdown — {selectedRoute.label}
+              Street Breakdown - {selectedRoute.label}
             </h3>
             <ol className="space-y-1.5">
               {selectedRoute.steps.map((step, idx) => (
