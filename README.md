@@ -1,6 +1,6 @@
 # Smart Intra Map - Accra, Ghana
 
-**Version:** `0.1.3` (Accra MVP)  
+**Version:** `0.2.0` (Accra MVP)  
 **Stack:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, `@vis.gl/react-google-maps`, Google Maps JavaScript API, Google Routes API
 
 ---
@@ -139,6 +139,12 @@ Smart Intra Map follows **Semantic Versioning (`MAJOR.MINOR.PATCH`)** tracked in
 ---
 
 ## 7. Changelog
+
+### `v0.2.0` - Real-Time Traffic, Live GPS, and Local Key Isolation (2026-11-27)
+- Migrated Google Maps API key into git-ignored `.env.local` and restored `.env.example` to safe placeholders.
+- Added real-time Google Maps `TrafficLayer` with a `Live Traffic` toggle on `MapCanvas`.
+- Added live browser GPS tracking (`navigator.geolocation.watchPosition`) with a live user marker and one-click `Use My Location` origin routing.
+- Added 60-second automatic traffic-aware ETA refresh and a manual live refresh button in `RoutePanel`.
 
 ### `v0.1.3` - Hyphen Formatting Standardization (2026-11-27)
 - Replaced all em-dash characters with standard hyphens (`-`) across UI labels, page metadata, and `README.md`.

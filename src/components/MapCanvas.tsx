@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AdvancedMarker,
   APIProvider,
@@ -8,7 +8,7 @@ import {
   useMap,
   useMapsLibrary,
 } from "@vis.gl/react-google-maps";
-import { KeyRound, Layers } from "lucide-react";
+import { Activity, Crosshair, KeyRound, Layers } from "lucide-react";
 import { ACCRA_CENTER } from "@/data/accra-places";
 import {
   getGoogleMapsApiKey,
@@ -19,28 +19,62 @@ import type { LatLng, RouteOption } from "@/types/routing";
 interface MapCanvasProps {
   origin?: { label: string; coordinates: LatLng };
   destination?: { label: string; coordinates: LatLng };
+  userLocation?: LatLng | null;
+  gpsActive?: boolean;
   routes: RouteOption[];
   selectedRouteId: string | null;
   onSelectRoute: (routeId: string) => void;
+  onToggleGps?: () => void;
   onMapsReadyChange?: (ready: boolean) => void;
+}
+
+interface RouteOverlaysProps extends MapCanvasProps {
+  showTraffic: boolean;
+  centerTrigger: number;
 }
 
 function RouteOverlays({
   origin,
   destination,
+  userLocation,
   routes,
   selectedRouteId,
+  showTraffic,
+  centerTrigger,
   onSelectRoute,
   onMapsReadyChange,
-}: MapCanvasProps) {
+}: RouteOverlaysProps) {
   const map = useMap();
   const mapsLib = useMapsLibrary("maps");
   const coreLib = useMapsLibrary("core");
   const polylinesRef = useRef<google.maps.Polyline[]>([]);
+  const trafficLayerRef = useRef<google.maps.TrafficLayer | null>(null);
 
   useEffect(() => {
     onMapsReadyChange?.(Boolean(map && mapsLib));
   }, [map, mapsLib, onMapsReadyChange]);
+
+  // Real-time Google Maps Traffic Layer
+  useEffect(() => {
+    if (!map || !mapsLib) return;
+
+    if (!trafficLayerRef.current) {
+      trafficLayerRef.current = new mapsLib.TrafficLayer();
+    }
+
+    trafficLayerRef.current.setMap(showTraffic ? map : null);
+
+    return () => {
+      trafficLayerRef.current?.setMap(null);
+    };
+  }, [map, mapsLib, showTraffic]);
+
+  // Pan to live user GPS when requested
+  useEffect(() => {
+    if (!map || !userLocation || centerTrigger === 0) return;
+    map.panTo(userLocation);
+    map.setZoom(15);
+  }, [map, userLocation, centerTrigger]);
 
   useEffect(() => {
     if (!map || !mapsLib || !coreLib) return;
@@ -93,6 +127,14 @@ function RouteOverlays({
 
   return (
     <>
+      {userLocation && (
+        <AdvancedMarker position={userLocation} title="Your Live Location">
+          <div className="relative flex items-center justify-center">
+            <span className="absolute h-7 w-7 rounded-full bg-sky-500/30 animate-ping" />
+            <span className="relative h-4 w-4 rounded-full bg-sky-600 border-2 border-white shadow-md" />
+          </div>
+        </AdvancedMarker>
+      )}
       {origin && (
         <AdvancedMarker position={origin.coordinates} title={origin.label}>
           <div className="h-7 w-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center border-2 border-white shadow-md">
@@ -114,19 +156,31 @@ function RouteOverlays({
 export function MapCanvas({
   origin,
   destination,
+  userLocation,
+  gpsActive = false,
   routes,
   selectedRouteId,
   onSelectRoute,
+  onToggleGps,
   onMapsReadyChange,
 }: MapCanvasProps) {
   const apiKey = getGoogleMapsApiKey();
   const mapId = getGoogleMapsMapId();
+  const [showTraffic, setShowTraffic] = useState(true);
+  const [centerTrigger, setCenterTrigger] = useState(0);
 
   useEffect(() => {
     if (!apiKey) {
       onMapsReadyChange?.(false);
     }
   }, [apiKey, onMapsReadyChange]);
+
+  const handleGpsClick = () => {
+    onToggleGps?.();
+    if (userLocation) {
+      setCenterTrigger((c) => c + 1);
+    }
+  };
 
   // Interactive SVG projection fallback when local .env.local key is not yet added
   const svgProjection = useMemo(() => {
@@ -180,8 +234,12 @@ export function MapCanvas({
             <RouteOverlays
               origin={origin}
               destination={destination}
+              userLocation={userLocation}
+              gpsActive={gpsActive}
               routes={routes}
               selectedRouteId={selectedRouteId}
+              showTraffic={showTraffic}
+              centerTrigger={centerTrigger}
               onSelectRoute={onSelectRoute}
               onMapsReadyChange={onMapsReadyChange}
             />
@@ -305,6 +363,37 @@ export function MapCanvas({
               </p>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Real-Time Map Controls (Live Traffic and Live GPS) */}
+      {apiKey && (
+        <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowTraffic((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium shadow-xs transition-colors ${
+              showTraffic
+                ? "border-emerald-600 bg-emerald-600 text-white"
+                : "border-slate-200 bg-white/95 text-slate-700 hover:bg-white"
+            }`}
+          >
+            <Activity className="h-3.5 w-3.5" />
+            Live Traffic
+          </button>
+
+          <button
+            type="button"
+            onClick={handleGpsClick}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium shadow-xs transition-colors ${
+              gpsActive
+                ? "border-sky-600 bg-sky-600 text-white"
+                : "border-slate-200 bg-white/95 text-slate-700 hover:bg-white"
+            }`}
+          >
+            <Crosshair className="h-3.5 w-3.5" />
+            {gpsActive ? "Live GPS On" : "My Location"}
+          </button>
         </div>
       )}
 

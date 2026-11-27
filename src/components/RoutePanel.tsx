@@ -7,9 +7,11 @@ import {
   Bus,
   Car,
   CheckCircle2,
+  Crosshair,
   Footprints,
   MapPin,
   Navigation,
+  RefreshCw,
   Route,
   ShieldCheck,
   Sparkles,
@@ -32,8 +34,11 @@ interface RoutePanelProps {
   loading: boolean;
   error: string | null;
   notice?: string;
+  lastUpdated?: string | null;
+  gpsActive?: boolean;
   onOriginChange: (value: string) => void;
   onDestinationChange: (value: string) => void;
+  onUseCurrentLocation: () => void;
   onSwap: () => void;
   onPreferencesChange: (next: RoutePreferences) => void;
   onSearch: () => void;
@@ -74,8 +79,11 @@ export function RoutePanel({
   loading,
   error,
   notice,
+  lastUpdated,
+  gpsActive = false,
   onOriginChange,
   onDestinationChange,
+  onUseCurrentLocation,
   onSwap,
   onPreferencesChange,
   onSearch,
@@ -133,6 +141,18 @@ export function RoutePanel({
               placeholder="Origin landmark, street, or GhanaPostGPS (GA-074-3912)"
               className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-10 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
             />
+            <button
+              type="button"
+              onClick={onUseCurrentLocation}
+              title="Use my live GPS location"
+              className={`absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 transition-colors ${
+                gpsActive
+                  ? "text-sky-600 bg-sky-50 hover:bg-sky-100"
+                  : "text-slate-500 hover:bg-slate-200/70 hover:text-slate-900"
+              }`}
+            >
+              <Crosshair className="h-3.5 w-3.5" />
+            </button>
           </div>
 
           <div className="relative">
@@ -310,9 +330,15 @@ export function RoutePanel({
           <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
             Proposed Routes ({routes.length})
           </h2>
-          <span className="text-[11px] text-slate-400">
-            Click a route to inspect
-          </span>
+          <button
+            type="button"
+            onClick={onSearch}
+            disabled={loading}
+            className="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-emerald-700 disabled:opacity-50"
+          >
+            <RefreshCw className={`h-3 w-3 ${loading ? "animate-spin" : ""}`} />
+            {lastUpdated ? `Live ${lastUpdated}` : "Refresh"}
+          </button>
         </div>
 
         {routes.map((route) => {
